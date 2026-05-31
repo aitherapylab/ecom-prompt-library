@@ -1,0 +1,89 @@
+# Prompt: Product Title Generation for Footwear
+## What This Does Generates SEO-optimised product titles for footwear listings on Indian e-commerce platforms like Myntra and Bigbasket.
+## Business Rules (Quality Standard)
+- Maximum 60 characters
+- Must include: Brand + Gender + Product Type + Key Feature + Colour
+- No punctuation marks
+- No filler words like "buy" or "best"
+- Sentence case only
+
+---
+## Prompt v1
+**System:** 
+You are an e-commerce catalogue specialist for an Indian fashion platform. You follow strict catalogue guidelines.
+**User:**
+Generate a product title for this item:
+- Brand: Nike
+- Type: Running Shoe
+- Key Feature: Air Cushioning
+- Gender: Men
+- Colour: Black
+Rules:
+- Maximum 60 characters
+- Include brand, gender, type, key feature, colour
+- No punctuation
+- Return the title only
+---
+## Test Input
+Brand: Nike | Type: Running Shoe | Feature: Air Cushioning | Gender: Men | Colour: Black
+## Expected Output
+Nike Men Air Cushion Running Shoe Black
+## Actual Output — v1 (Llama 3.2 via Ollama)
+Nike Air Max Mens Running Shoe - Black with Cushioned Support
+
+## Verdict
+❌ FAIL
+- 62 characters (exceeds limit)
+- Contains hyphen and apostrophe (punctuation not allowed)
+- "with Cushioned Support" is redundant filler
+
+---
+## What I Changed for v2
+Added self-check instruction: "Count the characters before responding. If over 60, shorten it."
+Removed "Men's" pattern instruction and replaced with "Men" explicitly.
+
+---
+## Prompt v2
+
+**System:**
+You are an e-commerce catalogue specialist for an Indian fashion platform.
+
+**User:**
+Generate a product title for this item:
+- Brand: Nike
+- Type: Running Shoe
+- Key Feature: Air Cushioning
+- Gender: Men
+- Colour: Black
+
+Rules:
+- Maximum 60 characters — count characters before responding, if over 60 rewrite it
+- Format: Brand + Gender + Feature + Type + Colour
+- No punctuation at all
+- Return the title only. Nothing else.
+---
+
+## Actual Output — v2 (Llama 3.2 via Ollama)
+Nike Men Air Cushion Running Shoe Black
+
+## Verdict
+✅ PASS
+- 39 characters
+- Correct format followed
+- No punctuation
+- All required elements present
+
+---
+
+## Key Learning
+Llama 3.2 tends to add punctuation and exceed character limits without explicit self-check instructions. Adding "count characters before responding" reduced limit violations significantly. The phrase "Return the title only. Nothing else." prevents the model from adding explanations after the output.
+
+---
+## Tested On
+- Llama 3.2 (Ollama local) — Passed on v2
+
+
+
+
+
+
